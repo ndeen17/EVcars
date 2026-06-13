@@ -6,7 +6,6 @@ import Hero from './components/sections/Hero'
 import ModelSelector from './components/sections/ModelSelector'
 
 const Features     = lazy(() => import('./components/sections/Features'))
-const Configurator = lazy(() => import('./components/sections/Configurator'))
 const Footer       = lazy(() => import('./components/sections/Footer'))
 
 export default function App() {
@@ -38,7 +37,6 @@ export default function App() {
         <ModelSelector />
         <Suspense fallback={<div style={{ height: '100vh' }} />}>
           <Features />
-          <Configurator />
           <Footer />
         </Suspense>
       </div>
