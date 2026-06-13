@@ -12,50 +12,40 @@ export default function Navbar() {
       zIndex: 50,
       display: 'flex',
       alignItems: 'center',
+      justifyContent: 'center',
       gap: '20px',
       padding: '14px 28px',
-      background: 'rgba(255,255,255,.88)',
+      background: '#ffffff',
       backdropFilter: 'blur(14px)',
       WebkitBackdropFilter: 'blur(14px)',
       borderBottom: '1px solid var(--line)',
-      transition: 'box-shadow .3s',
       boxShadow: '0 2px 12px rgba(21,23,28,.06)',
     }}>
-      {/* Logo */}
-      <a href="#" style={{
-        fontFamily: 'var(--display)',
-        fontWeight: 700,
-        fontSize: '19px',
-        letterSpacing: '.02em',
-        color: 'var(--ink)',
-        textDecoration: 'none',
-        whiteSpace: 'nowrap',
-      }}>
-        ev<span style={{ color: 'var(--cobalt)' }}>World</span>
-      </a>
-
-      {/* Search bar */}
+      {/* Search bar - centered */}
       <input
         type="text"
         placeholder="Search vehicles..."
         style={{
-          flex: 1,
           fontFamily: 'var(--body)',
           fontSize: '13px',
-          padding: '8px 12px',
-          border: searchFocused ? '1px solid var(--cobalt)' : '1px solid var(--line)',
-          borderRadius: '6px',
-          background: 'var(--paper)',
-          color: 'var(--ink)',
+          padding: '10px 16px',
+          border: searchFocused ? '2px solid var(--cobalt)' : '1px solid rgba(4,9,92,0.2)',
+          borderRadius: '8px',
+          background: '#04095c',
+          color: '#ffffff',
           outline: 'none',
-          transition: 'border-color .15s',
-          maxWidth: '400px',
+          transition: 'all .15s',
+          width: '100%',
+          maxWidth: '500px',
+          '::placeholder': {
+            color: 'rgba(255,255,255,0.5)',
+          },
         }}
         onFocus={() => setSearchFocused(true)}
         onBlur={() => setSearchFocused(false)}
       />
 
-      {/* Book a test drive button */}
+      {/* Book a test drive button - right */}
       <button
         className="btn btn-primary"
         style={{ padding: '10px 20px', fontSize: '13px', whiteSpace: 'nowrap' }}
