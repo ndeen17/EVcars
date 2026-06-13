@@ -34,9 +34,13 @@ export default function App() {
       <div>
         <Navbar />
         <Hero />
-        <ModelSelector />
+        <div data-section="models">
+          <ModelSelector />
+        </div>
         <Suspense fallback={<div style={{ height: '100vh' }} />}>
-          <Features />
+          <div data-section="features">
+            <Features />
+          </div>
           <Footer />
         </Suspense>
       </div>

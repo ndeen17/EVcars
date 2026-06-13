@@ -1,37 +1,74 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function ScrollProgress() {
-  const lineRef = useRef(null)
+  const [activeSection, setActiveSection] = useState(0)
+
+  const sections = [
+    { id: 'hero', label: 'Hero' },
+    { id: 'models', label: 'Models' },
+    { id: 'features', label: 'Fleet' },
+    { id: 'footer', label: 'Footer' },
+  ]
 
   useEffect(() => {
-    const updateProgress = () => {
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
-      const scrolled = window.scrollY
-      const progress = scrollHeight > 0 ? (scrolled / scrollHeight) * 100 : 0
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + window.innerHeight / 2
 
-      if (lineRef.current) {
-        lineRef.current.style.height = `${progress}%`
+      // Find which section is in view
+      const heroElement = document.querySelector('header')
+      const modelElement = document.querySelector('[data-section="models"]')
+      const featuresElement = document.querySelector('[data-section="features"]')
+      const footerElement = document.querySelector('footer')
+
+      if (heroElement && scrollPos < heroElement.offsetTop + heroElement.offsetHeight) {
+        setActiveSection(0)
+      } else if (modelElement && scrollPos < modelElement.offsetTop + modelElement.offsetHeight) {
+        setActiveSection(1)
+      } else if (featuresElement && scrollPos < featuresElement.offsetTop + featuresElement.offsetHeight) {
+        setActiveSection(2)
+      } else if (footerElement) {
+        setActiveSection(3)
       }
     }
 
-    window.addEventListener('scroll', updateProgress, { passive: true })
-    return () => window.removeEventListener('scroll', updateProgress)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
     <div
-      ref={lineRef}
       style={{
         position: 'fixed',
-        top: 0,
-        right: 0,
-        width: '3px',
-        height: '0%',
-        background: 'linear-gradient(to bottom, var(--cobalt), var(--cobalt-deep))',
-        zIndex: 100,
-        transition: 'height 0.1s ease-out',
-        boxShadow: '0 0 8px rgba(74, 144, 226, 0.4)',
+        right: '28px',
+        top: '50%',
+        transform: 'translateY(-50%)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '16px',
+        zIndex: 99,
       }}
-    />
+    >
+      {sections.map((section, index) => (
+        <button
+          key={section.id}
+          onClick={() => {
+            const element = document.querySelector(`[data-section="${section.id}"]`) || document.querySelector('header')
+            element?.scrollIntoView({ behavior: 'smooth' })
+          }}
+          style={{
+            width: activeSection === index ? '12px' : '8px',
+            height: activeSection === index ? '12px' : '8px',
+            borderRadius: '50%',
+            background: activeSection === index ? 'var(--cobalt)' : 'var(--line)',
+            border: 'none',
+            cursor: 'pointer',
+            transition: 'all .3s ease',
+            boxShadow: activeSection === index ? '0 0 12px rgba(74,144,226,0.4)' : 'none',
+          }}
+          title={section.label}
+        />
+      ))}
+    </div>
   )
 }
+
