@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import Preloader from './components/ui/Preloader'
+import ScrollProgress from './components/ui/ScrollProgress'
 import Navbar from './components/ui/Navbar'
 import Hero from './components/sections/Hero'
 import ModelSelector from './components/sections/ModelSelector'
@@ -9,6 +10,11 @@ const Configurator = lazy(() => import('./components/sections/Configurator'))
 const Footer       = lazy(() => import('./components/sections/Footer'))
 
 export default function App() {
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   // Fade-up observer — re-attaches when lazy sections mount
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -25,6 +31,7 @@ export default function App() {
   return (
     <>
       <Preloader />
+      <ScrollProgress />
       <div>
         <Navbar />
         <Hero />
