@@ -33,20 +33,23 @@ export default function ModelSelector() {
               gap: '8px',
               background: isActive ? 'var(--ink)' : 'transparent',
               border: isActive ? 'none' : '2px solid var(--line)',
-              padding: '14px 20px',
-              borderRadius: '8px',
+              padding: '16px 28px',
+              borderRadius: '20px',
               cursor: 'pointer',
-              transition: 'all .2s ease',
+              transition: 'all .25s cubic-bezier(0.4, 0, 0.2, 1)',
               textAlign: 'center',
+              boxShadow: isActive ? '0 8px 24px rgba(4,9,92,0.15)' : 'none',
             }}
             onMouseEnter={e => {
               if (!isActive) {
                 e.currentTarget.style.borderColor = 'var(--ink)'
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(4,9,92,0.1)'
               }
             }}
             onMouseLeave={e => {
               if (!isActive) {
                 e.currentTarget.style.borderColor = 'var(--line)'
+                e.currentTarget.style.boxShadow = 'none'
               }
             }}
           >
