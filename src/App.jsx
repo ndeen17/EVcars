@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import Preloader from './components/ui/Preloader'
 import Navbar from './components/ui/Navbar'
 import Hero from './components/sections/Hero'
+import VideoScrubber from './components/sections/VideoScrubber'
 import ModelSelector from './components/sections/ModelSelector'
 
 const Features     = lazy(() => import('./components/sections/Features'))
@@ -32,6 +33,7 @@ export default function App() {
       <div>
         <Navbar />
         <Hero />
+        <VideoScrubber />
         <ModelSelector />
         <Suspense fallback={<div style={{ height: '100vh' }} />}>
           <Features />
