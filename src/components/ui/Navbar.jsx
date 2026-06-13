@@ -15,7 +15,7 @@ export default function Navbar() {
       justifyContent: 'center',
       gap: '20px',
       padding: '14px 28px',
-      background: '#ffffff',
+      background: '#f5f5f5',
       backdropFilter: 'blur(14px)',
       WebkitBackdropFilter: 'blur(14px)',
       borderBottom: '1px solid var(--line)',
@@ -29,17 +29,14 @@ export default function Navbar() {
           fontFamily: 'var(--body)',
           fontSize: '13px',
           padding: '10px 16px',
-          border: searchFocused ? '2px solid var(--cobalt)' : '1px solid rgba(4,9,92,0.2)',
+          border: searchFocused ? '2px solid var(--cobalt)' : '1px solid var(--line)',
           borderRadius: '8px',
-          background: '#04095c',
-          color: '#ffffff',
+          background: '#ffffff',
+          color: 'var(--ink)',
           outline: 'none',
           transition: 'all .15s',
           width: '100%',
           maxWidth: '500px',
-          '::placeholder': {
-            color: 'rgba(255,255,255,0.5)',
-          },
         }}
         onFocus={() => setSearchFocused(true)}
         onBlur={() => setSearchFocused(false)}
