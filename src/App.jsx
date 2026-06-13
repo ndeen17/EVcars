@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
 import Preloader from './components/ui/Preloader'
-import ScrollProgress from './components/ui/ScrollProgress'
 import Navbar from './components/ui/Navbar'
 import Hero from './components/sections/Hero'
 import ModelSelector from './components/sections/ModelSelector'
@@ -30,17 +29,12 @@ export default function App() {
   return (
     <>
       <Preloader />
-      <ScrollProgress />
       <div>
         <Navbar />
         <Hero />
-        <div data-section="models">
-          <ModelSelector />
-        </div>
+        <ModelSelector />
         <Suspense fallback={<div style={{ height: '100vh' }} />}>
-          <div data-section="features">
-            <Features />
-          </div>
+          <Features />
           <Footer />
         </Suspense>
       </div>
