@@ -36,13 +36,16 @@ function HeroVideo() {
           height: '100%',
           objectFit: 'cover',
           objectPosition: 'center',
+          filter: 'blur(0.4px)',
+          backfaceVisibility: 'hidden',
+          WebkitFontSmoothing: 'antialiased',
         }}
         autoPlay
         muted
         loop
         playsInline
       >
-        <source src="/Untitled%20design.mp4" type="video/mp4" />
+        <source src="/hero.mp4" type="video/mp4" />
       </video>
     </div>
   )
