@@ -41,13 +41,13 @@ export default function Performance() {
         <div className="sec-head fade-up">
           <div>
             <div className="eyebrow" style={{ marginBottom: '8px' }}>Performance</div>
-            <h2 className="display-heading" style={{ fontSize: 'clamp(26px,3vw,38px)' }}>Numbers that matter.</h2>
+            <h2 className="display-heading" style={{ fontSize: 'clamp(22px,4vw,38px)' }}>Numbers that matter.</h2>
           </div>
           <p className="sec-sub">Every figure tested on Nigerian roads, not European test cycles.</p>
         </div>
 
-        <style>{`@media(max-width:600px){.perf-grid{grid-template-columns:repeat(2,1fr)!important}}`}</style>
-        <div className="perf-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '1px', background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
+        <style>{`@media(max-width:600px){.perf-grid{grid-template-columns:repeat(2,1fr)!important;gap:0.5px!important}}`}</style>
+        <div className="perf-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '1px', background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
           {stats.map((s, i) => (
             <div key={i} className="fade-up" style={{ background: 'var(--paper)', padding: '28px 22px', transitionDelay: `${i * .08}s` }}>
               <div style={{ fontFamily: 'var(--mono)', fontWeight: 600, fontSize: 'clamp(28px,3.5vw,44px)', letterSpacing: '-.03em', lineHeight: 1, color: 'var(--ink)', marginBottom: '6px' }}>

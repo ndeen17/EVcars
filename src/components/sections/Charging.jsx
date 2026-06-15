@@ -36,26 +36,26 @@ export default function Charging() {
   return (
     <section id="charging" ref={ref} style={{ background: 'var(--paper)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
       <div className="section-inner">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '48px', alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '32px', alignItems: 'center' }}>
           <div>
-            <div className="eyebrow fade-up" style={{ marginBottom: '10px' }}>Charging</div>
-            <h2 className="display-heading fade-up" style={{ fontSize: 'clamp(26px,3vw,38px)', marginBottom: '16px' }}>
+            <div className="eyebrow fade-up" style={{ marginBottom: '8px' }}>Charging</div>
+            <h2 className="display-heading fade-up" style={{ fontSize: 'clamp(22px,4vw,38px)', marginBottom: '12px' }}>
               Stop counting<br />minutes.
             </h2>
-            <p className="fade-up" style={{ color: 'var(--steel)', fontSize: '15px', lineHeight: 1.75, marginBottom: '28px', maxWidth: '40ch' }}>
+            <p className="fade-up" style={{ color: 'var(--steel)', fontSize: '14px', lineHeight: 1.65, marginBottom: '20px', maxWidth: '40ch' }}>
               The 800V architecture charges faster than anything else on the market. Plug in, grab a coffee, drive 200 km more.
             </p>
-            <div className="fade-up" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: '1px', background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
+            <div className="fade-up" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '1px', background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
               {[['250 kW','Peak charge'],['200 km','Added in 15 min'],['28 min','Full charge'],['₦0','Home charger install']].map(([v, l]) => (
-                <div key={l} style={{ background: 'var(--paper)', padding: '18px 16px' }}>
-                  <div style={{ fontFamily: 'var(--mono)', fontWeight: 600, fontSize: '20px', letterSpacing: '-.02em', color: 'var(--ink)' }}>{v}</div>
-                  <div style={{ fontSize: '11px', color: 'var(--steel)', fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', marginTop: '4px' }}>{l}</div>
+                <div key={l} style={{ background: 'var(--paper)', padding: '14px 12px' }}>
+                  <div style={{ fontFamily: 'var(--mono)', fontWeight: 600, fontSize: '16px', letterSpacing: '-.02em', color: 'var(--ink)' }}>{v}</div>
+                  <div style={{ fontSize: '9px', color: 'var(--steel)', fontWeight: 600, letterSpacing: '.04em', textTransform: 'uppercase', marginTop: '3px' }}>{l}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="card fade-up" style={{ padding: '28px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="card fade-up" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontFamily: 'var(--mono)', fontSize: '11px', letterSpacing: '.15em', textTransform: 'uppercase', color: 'var(--steel)' }}>Battery Level</span>
               <span style={{ fontFamily: 'var(--mono)', fontSize: '11px', letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--cobalt)', display: 'flex', alignItems: 'center', gap: '6px' }}>

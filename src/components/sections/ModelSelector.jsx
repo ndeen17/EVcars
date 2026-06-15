@@ -14,12 +14,17 @@ export default function ModelSelector() {
     <div style={{
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'center',
-      gap: '32px',
-      padding: '28px',
+      justifyContent: 'flex-start',
+      gap: '12px',
+      padding: '16px',
       background: '#ffffff',
-      flexWrap: 'wrap',
-    }}>
+      overflowX: 'auto',
+      WebkitOverflowScrolling: 'touch',
+      scrollbarWidth: 'none',
+      msOverflowStyle: 'none',
+    }}
+    className="hide-scrollbar"
+    >
       {MODELS_LIST.map(([key, m]) => {
         const isActive = activeModel === key
         return (
@@ -30,15 +35,18 @@ export default function ModelSelector() {
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: '8px',
+              justifyContent: 'center',
+              gap: '3px',
               background: isActive ? 'var(--ink)' : 'transparent',
-              border: isActive ? 'none' : '2px solid var(--line)',
-              padding: '16px 28px',
-              borderRadius: '20px',
+              border: isActive ? 'none' : '1.5px solid var(--line)',
+              padding: '10px 20px',
+              borderRadius: '24px',
               cursor: 'pointer',
               transition: 'all .25s cubic-bezier(0.4, 0, 0.2, 1)',
               textAlign: 'center',
-              boxShadow: isActive ? '0 8px 24px rgba(4,9,92,0.15)' : 'none',
+              boxShadow: isActive ? '0 6px 20px rgba(4,9,92,0.12)' : 'none',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
             onMouseEnter={e => {
               if (!isActive) {
@@ -56,7 +64,7 @@ export default function ModelSelector() {
             <span style={{
               fontFamily: 'var(--display)',
               fontWeight: 700,
-              fontSize: '14px',
+              fontSize: '12px',
               letterSpacing: '.01em',
               color: isActive ? '#fff' : 'var(--ink)',
             }}>
@@ -65,7 +73,7 @@ export default function ModelSelector() {
             <span style={{
               fontFamily: 'var(--mono)',
               fontWeight: 700,
-              fontSize: '16px',
+              fontSize: '14px',
               letterSpacing: '-.02em',
               color: isActive ? '#fff' : 'var(--cobalt)',
             }}>
